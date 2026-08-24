@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Una sorpresa para mi bebe❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at center,
+        #ff87ab,
+        #7c2457 45%,
+        #19091c 100%);
+
+    font-family: 'Segoe UI', sans-serif;
+
+    color: white;
+
+    overflow: hidden;
+}
+
+/* LUCES */
+
+.light {
+    position: absolute;
+
+    width: 200px;
+    height: 200px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.1);
+
+    filter: blur(50px);
+
+    animation: move 8s infinite alternate;
+}
+
+.light:nth-child(1) {
+    top: 10%;
+    left: 10%;
+}
+
+.light:nth-child(2) {
+    bottom: 10%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+@keyframes move {
+
+    from {
+        transform: translate(0,0);
+    }
+
+    to {
+        transform: translate(100px,-80px);
+    }
+
+}
+
+/* CONTENEDOR */
+
+.container {
+
+    position: relative;
+    z-index: 5;
+
+    text-align: center;
+
+}
+
+/* CAJA */
+
+.box {
+
+    width: 230px;
+    height: 170px;
+
+    background: linear-gradient(145deg,#ff4f8b,#c92d65);
+
+    border-radius: 15px;
+
+    margin: auto;
+
+    position: relative;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.4);
+
+    transition: .5s;
+}
+
+.box:hover {
+    transform: scale(1.05);
+}
+
+/* TAPA */
+
+.lid {
+
+    position: absolute;
+
+    top: -25px;
+    left: -10px;
+
+    width: 250px;
+    height: 55px;
+
+    background: linear-gradient(145deg,#ff75a7,#d63270);
+
+    border-radius: 15px;
+
+    transition: 1s;
+
+    z-index: 3;
+}
+
+/* CINTA */
+
+.ribbon {
+
+    position: absolute;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 40px;
+    height: 100%;
+
+    background: #ffd1df;
+}
+
+/* CORAZÓN */
+
+.box-heart {
+
+    position: absolute;
+
+    top: 45px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 60px;
+}
+
+/* MENSAJE */
+
+.message {
+
+    display: none;
+
+    max-width: 650px;
+
+    padding: 50px;
+
+    background: rgba(255,255,255,.12);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,.3);
+
+    border-radius: 30px;
+
+    box-shadow: 0 30px 80px rgba(0,0,0,.4);
+
+    animation: appear 1.5s ease;
+}
+
+.message h1 {
+
+    font-size: 55px;
+
+    color: #ffd6e4;
+
+    margin-bottom: 25px;
+
+}
+
+.message p {
+
+    font-size: 19px;
+
+    line-height: 1.8;
+
+}
+
+.message .heart {
+
+    font-size: 70px;
+
+    margin-top: 25px;
+
+    animation: beat 1.2s infinite;
+
+}
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(.5);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+@keyframes beat {
+
+    50% {
+        transform: scale(1.25);
+    }
+
+}
+
+/* TEXTO */
+
+.instruction {
+
+    margin-bottom: 40px;
+
+    font-size: 20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="light"></div>
+<div class="light"></div>
+
+<div class="container">
+
+    <div id="start">
+
+        <div class="instruction">
+            Hay una sorpresa para ti, Angi...
+            <br>
+            💗
+            <br><br>
+            Haz clic en la caja.
+        </div>
+
+        <div class="box" onclick="openBox()">
+
+            <div class="lid" id="lid"></div>
+
+            <div class="ribbon"></div>
+
+            <div class="box-heart">
+                ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="message" id="message">
+
+        <h1>Para ti amor ❤️</h1>
+
+        <p>
+            Si llegaste hasta aquí significa que abriste
+            mi pequeña sorpresa.
+        </p>
+
+        <br>
+
+        <p>
+            Quería hacer algo diferente para recordarte
+            que eres una persona muy especial para mí.
+        </p>
+
+        <br>
+
+        <p>
+            Gracias por cada momento, cada risa,
+            cada conversación y cada recuerdo.
+        </p>
+
+        <br>
+
+        <p>
+            Espero que podamos seguir creando
+            muchos momentos juntos.
+        </p>
+
+        <div class="heart">
+            ❤️
+        </div>
+
+        <p>
+            Te quiero muchísimo Angi.
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function openBox() {
+
+    const lid = document.getElementById("lid");
+    const start = document.getElementById("start");
+    const message = document.getElementById("message");
+
+    lid.style.transform = "translateY(-120px) rotate(-8deg)";
+
+    setTimeout(() => {
+
+        start.style.display = "none";
+
+        message.style.display = "block";
+
+    }, 900);
+
+}
+
+</script>
+
+</body>
+
+</html>
